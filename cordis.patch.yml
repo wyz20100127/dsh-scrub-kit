@@ -1,0 +1,34 @@
+# Bundle patch for dsh-scrub-kit: one Host row. The package.json
+# `dsh.client` declaration makes the Web app load ./client as the browser half,
+# and every option below is optional.
+- insert:
+    - id: dsh-scrub-kit
+      name: dsh-scrub-kit
+      config:
+        # Reclaim attachment objects no surviving session cites (default on).
+        attachmentSweep: true
+        # Remove sessions that belong to nobody after each scrub (default on).
+        orphanSweep: true
+        # A session younger than this is never treated as an orphan.
+        orphanMinimumAgeHours: 24
+        # Fallback protection window for attachment objects that may belong to
+        # an unsent draft. The settings page's safety period overrides it per
+        # request (关 = 0, so nothing is protected); this value is only used
+        # when a caller sends no usable period.
+        draftGraceMinutes: 60
+        # Wall-clock ceiling for one background attachment sweep.
+        sweepBudgetSeconds: 90
+        # Mount the read-only diagnostic route (development only).
+        diagnostics: false
+        # Also reclaim the residue other plugins leave behind (default on):
+        # billion-context caches and expired logs, the modlens probe cache,
+        # dsh-wen render temp directories and ownerless temp directories.
+        thirdPartySweep: true
+        # Age gate for regenerable caches, logs and session sidecars.
+        thirdPartyAgeDays: 7
+        # Age gate for the render/OCR temp directories and proxy logs.
+        thirdPartyTempHours: 24
+        # Age gate for ownerless temp directories that match a plugin prefix.
+        orphanTempDays: 7
+        # Remove ownerless temp directories at all (default on).
+        orphanTempSweep: true

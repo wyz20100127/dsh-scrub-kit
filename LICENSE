@@ -1,6 +1,13 @@
 MIT License
 
-Copyright (c) 2026 wyz20100127
+Copyright (c) 2026 dsh-session-scrub contributors
+Copyright (c) 2026 dsh-session-scrub-reforged contributors (rewritten portions)
+Copyright (c) 2026 dsh-scrub-reforged contributors (rewritten portions)
+Copyright (c) 2026 dsh-scrub-kit contributors (rewritten portions)
+
+Upstream project: dsh-session-scrub (https://github.com/zhangyuantong/dsh-session-scrub),
+MIT, maintained by zhang-yuantong. This build is a rewrite distributed under the same
+license, with the notice above retained verbatim.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
