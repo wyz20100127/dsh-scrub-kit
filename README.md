@@ -30,7 +30,7 @@
 
 ### 安装
 
-本版包名为 `dsh-scrub-kit`，请用 `file:` 指向本目录，或指向打好的 tgz（`npm pack` 生成的 `dsh-scrub-kit-1.0.0.tgz`）。
+本版包名为 `dsh-scrub-kit`，请用 `file:` 指向本目录，或指向打好的 tgz（`npm pack` 生成的 `dsh-scrub-kit-1.0.1.tgz`）。
 
 **桌面版（DeepSeek Harness 应用）**：桌面版只能用自带 CLI 管理 `desktop` profile，普通 `dsh` 命令管不了它。
 
@@ -38,7 +38,7 @@
 "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add file:C:\path\to\dsh-scrub-kit
 ```
 
-也可以指到 tgz（`file:C:\path\to\dsh-scrub-kit-1.0.0.tgz`）。装在别处就把前半段换成 `<安装目录>\resources\runtime\cli\bin\dsh.cmd`。
+也可以指到 tgz（`file:C:\path\to\dsh-scrub-kit-1.0.1.tgz`）。装在别处就把前半段换成 `<安装目录>\resources\runtime\cli\bin\dsh.cmd`。
 
 **Web / TUI 版**：把前缀换成普通 `dsh`，profile 换成你的目标 profile：
 
@@ -135,7 +135,7 @@ dsh plugin --profile <你的 profile> add file:/path/to/dsh-scrub-kit
 
 ### 兼容性
 
-- **本仓库版本**：`1.0.0`，基线是 `dsh-session-scrub` 的 MIT 源码（npm 上上游最新为 1.0.0）。
+- **本仓库版本**：`1.0.1`，基线是 `dsh-session-scrub` 的 MIT 源码（npm 上上游最新为 1.0.0）。
 - **已验证**：DSH `0.3.0-rc.1` · Windows 11 · Node 26。没有在 macOS/Linux 上实机验证。
 - **`engines.dsh` 为 `>=0.2.2-rc.1 <0.4.0`**：上游 1.0.0 曾把上界写成 `<0.2.3-0`，0.3.0-rc.1 直接落在区间外，这就是“版本校验不通过”的来源。`package.json` 里同时记录了已核实的版本（`0.2.2-rc.1`、`0.2.2-rc.2`、`0.3.0-rc.1`）。
 - **0.3.0 客户端移除了 `contextMenus`**：缺失的客户端服务在 cordis 下不会报错，只会让整个浏览器半边永远等待、菜单与弹窗静默消失。本仓库只注入 `slots`/`locale`，会话行改用 `sidebar.workspaces.session.menu.item` 插槽。0.2.x 没有该插槽，因此更早版本上会话行入口不出现，设置页栏目仍可用。
@@ -202,13 +202,13 @@ keeps attachment objects younger than the safety period; never touches forks.
 **Desktop app**: only the CLI bundled with the app can manage the reserved `desktop` profile.
 
 This build is published under the package name `dsh-scrub-kit`. Point `file:` at
-this directory or at the packed tarball (`dsh-scrub-kit-1.0.0.tgz`).
+this directory or at the packed tarball (`dsh-scrub-kit-1.0.1.tgz`).
 
 ```sh
 "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add file:C:\path\to\dsh-scrub-kit
 ```
 
-For a custom install location, replace the leading path with `<install dir>\resources\runtime\cli\bin\dsh.cmd`; a tarball path (`file:...\dsh-scrub-kit-1.0.0.tgz`) works too.
+For a custom install location, replace the leading path with `<install dir>\resources\runtime\cli\bin\dsh.cmd`; a tarball path (`file:...\dsh-scrub-kit-1.0.1.tgz`) works too.
 
 Remove any old `dsh-scrub-reforged` or `dsh-session-scrub-reforged` bundle first, then install the new package name:
 
@@ -264,7 +264,7 @@ a request that carries no usable safety period; the settings page's choice wins.
 
 ### Compatibility
 
-This release is `1.0.0`, built from the `dsh-session-scrub` sources (MIT; upstream latest 1.0.0).
+This release is `1.0.1`, built from the `dsh-session-scrub` sources (MIT; upstream latest 1.0.0).
 Verified on DSH `0.3.0-rc.1`, Windows 11, Node 26; `engines.dsh` spans
 `>=0.2.2-rc.1 <0.4.0`. Upstream 1.0.0 declared `<0.2.3-0`, which is why 0.3.0-rc.1
 failed its version check. The 0.3.0 client replaced the imperative `contextMenus`
