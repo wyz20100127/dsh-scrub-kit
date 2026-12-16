@@ -1,6 +1,6 @@
 {
   "name": "dsh-scrub-kit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Independent rebuild of dsh-session-scrub for DSH 0.3.0: deep-clean one session (log, subagent children, scheduled tasks, workspace accounting, caches), scan and selectively reclaim unreferenced attachments, sweep the residue other plugins leave behind (billion-context caches, modlens probe cache, dsh-wen render temp, orphan temp directories, plus billion-context session archives through its official CLI), and clear DSH desktop update-cache leftovers (old installers, blockmaps, update metadata), with a settings page combining the safety period and a scan-then-select cleanup flow.",
   "type": "module",
   "license": "MIT",
