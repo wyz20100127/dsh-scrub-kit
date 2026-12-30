@@ -1,7 +1,7 @@
 {
   "name": "dsh-scrub-kit",
-  "version": "1.0.2",
-  "description": "Independent rebuild of dsh-session-scrub for DSH 0.3.0: deep-clean one session (log, subagent children, scheduled tasks, workspace accounting, caches), scan and selectively reclaim unreferenced attachments, sweep the residue other plugins leave behind (billion-context caches, modlens probe cache, dsh-wen render temp, orphan temp directories, plus billion-context session archives through its official CLI), and clear DSH desktop update-cache leftovers (old installers, blockmaps, update metadata), with a settings page combining the safety period and a scan-then-select cleanup flow.",
+  "version": "1.0.3",
+  "description": "Independent rebuild of dsh-session-scrub for DeepSeek Harness 0.3 and 0.4: deep-clean one session through the official workspaceRegistry.deleteSession API on 0.4 (with a legacy 0.3 path), cascade subagents and side conversations, remove scheduled tasks, scan and selectively reclaim unreferenced attachments, and sweep residue other plugins leave behind. The settings page has a shared safety period followed by two scan-first tools for conversation residue and desktop client update-download leftovers, with per-conversation ownership labels and conservative default selection.",
   "type": "module",
   "license": "MIT",
   "author": "kxz79 <kxz7908@126.com>",
@@ -31,12 +31,8 @@
     "icon.svg",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE",
-    "test"
+    "LICENSE"
   ],
-  "scripts": {
-    "test": "node --test \"test/*.test.js\""
-  },
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -50,7 +46,7 @@
   ],
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.4.0"
+    "dsh": ">=0.2.2-rc.1 <0.5.0"
   },
   "dsh": {
     "bundle": {
@@ -68,7 +64,8 @@
       "dshReleases": {
         "0.2.2-rc.1": "verified",
         "0.2.2-rc.2": "verified",
-        "0.3.0-rc.1": "verified"
+        "0.3.0-rc.1": "verified",
+        "0.4.0-rc.2": "verified"
       }
     }
   },
